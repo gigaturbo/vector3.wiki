@@ -1,264 +1,85 @@
+All functions except `set` create __new vectors__ so that the original vector is not modified. All the functions (except `set` which return the modified vector) return the new vector so that operations can be chained easily.
+
 ## Constructors
 
 #### vector3(x, y, z)
 Creates a new vector with components `x`, `y` and `z`. Components defaults to zero.
 
-*Example:*
-```lua
-v0 = vector3()
-v1 = vector3(1,2,3)
-```
-
 #### vector3.fromSpherical(r, theta, phi)
 Creates a new vector from spherical coordinates. `theta` is the polar angle (from the upwards `y` axis) and `phi` the azimut (counting clockwise around `y`, starting from `x`).
 
-*Example:*
-```lua
-v = vector3.fromSpherical(10, math.pi / 2, math.pi)
-```
-
 #### vector3.random(length)
 Creates a vector with a random direction and magnitude of `length` (defaults to 1).
-
-*Example:*
-```lua
-v = vector3.random()
-```
-
 
 ## Meta functions
 
 #### print
 Allows to print a vector.
 
-*Example:*
-```lua
-v1 = vector3(4, 5, 6)
-print(v1)
-```
-
 #### concatenation
 Allows to create strings from vector concatenation.
 
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-v2 = vector3(4, 5, 6)
-v3 = vector3(7, 8, 9)
-print(v1 .. v2 .. v3)
-```
-
 #### negative
-Return the negative vector.
-
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-print(-a)
-```
+Returns the opposite vector.
 
 #### equality
-Return wether `a` and `b` components are equals
-
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-v2 = vector3(1, 2, 3)
-if a == b then print('a and b are equals') end
-```
+Return true if two vectors have their components equals
 
 #### addition
-Return the sum of `a` and `b` component wise. If `a` or `b` is a number then it adds the number to each component of the vector.
+Return the sum of two vectors component wise. If one argument is a number then this number is added to each component of the vector.
 
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-v2 = vector3(3, 2, 1)
-print(v1 + v2)
-print(v1 + 10)
-```
-
-#### substraction
-Return the difference of `a` and `b` component wise. If `a` or `b` is a number then it substracts the number to each component of the vector.
-
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-v2 = vector3(1, 1, 1)
-print(v1 - v2)
-print(v1 - 1)
-```
+#### subtraction
+Return the difference of two vectors component wise. If one argument is a number then this number is subtracted to each component of the vector.
 
 #### multiplication
-Return the product of `a` and `b` component wise. If `a` or `b` is a number then it multiplies each component by this number.
-
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-v2 = vector3(1, 2, 3)
-print(v1 * v2)
-print(v1 * 10)
-```
+Return the product of two vectors component wise. If one argument is a number then each component of the vector is multiplied by this number.
 
 #### division
-Return the division of `a` and `b` component wise. If `a` or `b` is a number then it divides each component by this number.
-
-*Example:*
-```lua
-v1 = vector3(10, 20, 30)
-v2 = vector3(1, 2, 3)
-print(v1 / v2)
-print(v1 / 10)
-```
+Return the division of two vectors component wise. If one argument is a number then each component of the vector is divided by this number.
 
 ## Functions
 
-All functions except `set` create and returns __new vectors__ so that the original vector is not modified!
+#### set(x, y, z)
+Sets the `x`,`y` and `z` components of the vector and return it. If a parameter is nil then the corresponding component is unchanged.
 
-*Notation* `vector3.function_name.(self, params)` *is equivalent to* `v:function_name(params)`
-
-#### vector3.set(self, x, y, z)
-Sets the `x`,`y` and `z` components of the vector and return it. If a parameter is nil then the corresponding coponent is unchanged.
-
-*Example:*
-```lua
-v = vector3(1, 2, 3)
-v:set(4, nil, 7)
-```
-
-#### vector3.clone(self)
+#### clone()
 Return a new vector which is a copy of the initial vector.
 
-*Example:*
-```lua
-v = vector3(1, 2, 3)
-v2 = v:clone()
-```
-
-#### vector3.length(self)
+#### length()
 Returns the magnitude of the vector.
 
-*Example:*
-```lua
-v = vector3(1, 2, 3)
-print(v:length())
-```
-
-#### vector3.norm(self)
+#### norm()
 Return the corresponding normalized vector (with magnitude one).
 
-*Example:*
-```lua
-v = vector3(1, 2, 3)
-print(v:norm():length() == 1)
-```
+#### scale(mag)
+Return a new vector which is scaled to magnitude `mag`
 
-#### vector3.scale(self, mag)
-Return a new vector which is `self` scaled to magnitude `mag`
+#### limit(max)
+Returns a new vector which is scaled to magnitude `max` if its magnitude if greater than `max`.
 
-*Example:*
-```lua
-v1 = vector3(1, 2, 3)
-print(v1:scale(10):length())
-```
-
-#### vector3.limit(max)
-Returns a new vector wich is `self` scaled to magnitude `max` if its magnitude if greater than `max`.
-
-*Example:*
-```lua
-v1 = vector3(10, 20, 30):limit(5)
-v2 = vector3(1, 2, 3):limit(5)
-print(v1:length())
-print(v2:length())
-```
-
-#### vector3.floor(self)
+#### floor()
 Return a new vector with the components floored.
 
-*Example:*
-```lua
-v = vector3(1.3, 2.2, 3.1)
-print(v:floor())
-```
-
-#### vector3.round(self)
+#### round()
 Return a new vector with the components rounded to the closest integer.
 
-*Example:*
-```lua
-v = vector3(1.1, 2.4, 3.5)
-print(v:round())
-```
+#### offset(a, b, c)
+Return a new vector with components `x`, `y`, `z` offset by `a`, `b` and `c`. If a parameter is nil the corresponding component is unchanged.
 
-#### vector3.offset(a, b, c)
-Return a new vector with offsets `x`, `y`, `z` by `a`, `b` and `c`.
+#### apply(f)
+Return a new vector with the function `f` applied to its components.
 
-*Example:*
-```lua
-v = vector3(1, 1, 1)
-print(v.offset(-1, 3, 2))
-```
+#### dist(b)
+Returns the distance between the current vector and `b` (as if they were representing points).
 
-#### vector3.apply(self, f)
-Return a new vector with the function `f`applied to its components.
+#### dot(b)
+Returns the dot product of the current vector and `b`.
 
-*Example:*
-```lua
-v = vector3(1, 2, 3)
-print(v:apply(function(x) return x * x end))
-```
+#### cross(b)
+Returns a vector which is the cross product of the current vector and `b`.
 
-#### vector3.dist(self, b)
-Returns the distance between `self` and `b` (as if they were points).
+#### rotate_around(axis, angle)
+Returns a new vector which is the current vector rotated around `axis` with `angle`.
 
-*Example:*
-```lua
-v1 = vector3(3, 3, 3)
-v2 = vector3(1, 1, 1)
-print(v1:dist(v2))
-```
-
-#### vector3.dot(self, b)
-Returns the dot product of `self` and `b`.
-
-*Example:*
-```lua
-v1 = vector3(1, 3, 1)
-v2 = vector3(-1, 1, 2)
-print(v1:dot(v2))
-```
-
-#### vector3.cross(self, b)
-Returns a vector which is the cross product of `self` and `b`.
-
-*Example:*
-```lua
-v1 = vector3(1, 3, 1)
-v2 = vector3(-1, 1, 2)
-print(v1:cross(v2))
-```
-
-#### vector3.rotate_around(self, axis, angle)
-Returns a new vector which is `self` rotated around `axis` with ``angle.
-
-Returns the dot product of `self` and `b`.
-
-*Example:*
-```lua
-v1 = vector3(-1, 1, 0)
-axis = vector3(0, 1, 0)
-print(v1:rotate_around(axis, math.pi))
-```
-
-#### vector3.unpack(self)
-Returns the unpacked components of `self`
-
-*Example:*
-```lua
-v1 = vector3(4, 5, 6)
-x, y, z = v1:unpack()
-print(x)
-print(y)
-print(z)
-```
+#### unpack()
+Returns the unpacked components of the current vector.
